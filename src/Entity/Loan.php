@@ -6,6 +6,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
+#[ORM\Index(name: 'IDX_LOAN_STATUS', columns: ['status'])]
 class Loan
 {
     #[ORM\Id]
