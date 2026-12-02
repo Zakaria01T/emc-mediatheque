@@ -6,7 +6,6 @@ namespace App\Tests\Integration;
 use App\Entity\{Edition,Work};
 use App\Service\OpenLibrary\OpenLibraryImporter;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 use DomainException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -20,10 +19,12 @@ final class OpenLibraryImporterTest extends KernelTestCase
     {
         self::bootKernel();
         $this->em=static::getContainer()->get(EntityManagerInterface::class);
-        $meta=$this->em->getMetadataFactory()->getAllMetadata();
-        $schema=new SchemaTool($this->em);
-        $schema->dropSchema($meta);
-        $schema->createSchema($meta);
+        $connection=$this->em->getConnection();
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
+        foreach($this->em->getMetadataFactory()->getAllMetadata() as $metadata) {
+            $connection->executeStatement('TRUNCATE TABLE '.$connection->quoteIdentifier($metadata->getTableName()));
+        }
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
     }
 
     public function testImportsSingleIsbn(): void
