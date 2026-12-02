@@ -88,6 +88,7 @@ final class CirculationTest extends KernelTestCase
 
     public function testRenewRejectedWhenAnotherMemberWaits(): void
     {
+        $this->copy2->setStatus('borrowed');
         $loan=$this->loans->borrow($this->copy->getId(),$this->member);
         $this->reservations->reserve($this->work,$this->other,$this->siteA);
         $this->expectException(DomainException::class);
@@ -160,7 +161,7 @@ final class CirculationTest extends KernelTestCase
         self::assertSame('transfer',$remote->getStatus());
         $transfer=$this->em->getRepository(Transfer::class)->findOneBy(['copy'=>$remote]);
         self::assertNotNull($transfer);
-        $this->transfers->complete($transfer->getId(),new \\DateTimeImmutable('2026-12-02 12:00:00'));
+        $this->transfers->complete($transfer->getId(),new \DateTimeImmutable('2026-12-02 12:00:00'));
         self::assertSame('ready',$reservation->getStatus());
         self::assertSame('reserved',$remote->getStatus());
         self::assertSame($this->siteA->getId(),$remote->getLibrary()?->getId());
@@ -177,7 +178,7 @@ final class CirculationTest extends KernelTestCase
 
     public function testReadyReservationExpiresAfter72Hours(): void
     {
-        $now=new \\DateTimeImmutable('2026-12-01 10:00:00');
+        $now=new \DateTimeImmutable('2026-12-01 10:00:00');
         $reservation=$this->reservations->reserve($this->work,$this->member,$this->siteA,$now);
         self::assertSame('ready',$reservation->getStatus());
         self::assertSame(1,$this->reservations->expireReady($now->modify('+73 hours')));
