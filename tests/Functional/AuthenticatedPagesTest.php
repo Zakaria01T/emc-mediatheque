@@ -5,7 +5,6 @@ namespace App\Tests\Functional;
 
 use App\Entity\{Library,Subscription,User};
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class AuthenticatedPagesTest extends WebTestCase
@@ -14,11 +13,6 @@ final class AuthenticatedPagesTest extends WebTestCase
     {
         $client=static::createClient();
         $em=static::getContainer()->get(EntityManagerInterface::class);
-        $meta=$em->getMetadataFactory()->getAllMetadata();
-        $schema=new SchemaTool($em);
-        $schema->dropSchema($meta);
-        $schema->createSchema($meta);
-
         $library=(new Library())->setName('Centre')->setAddress('Rue A')->setCity('Agadir');
         $plan=(new Subscription())->setName('Classique')->setLoanDays(14)->setMaxLoans(5)
             ->setFinePerDay(100)->setMaxRenewals(2);
