@@ -99,6 +99,7 @@ final class CirculationTest extends KernelTestCase
     {
         $loan=$this->loans->borrow($this->copy->getId(),$this->member);
         $this->copy2->setStatus('borrowed');
+        $this->em->flush();
         $res=$this->reservations->reserve($this->work,$this->other,$this->siteA,new \DateTimeImmutable('2026-11-25 09:00:00'));
         $this->loans->giveBack($loan->getId(),new \DateTimeImmutable('2026-12-01 09:00:00'));
         self::assertSame('ready',$res->getStatus());
@@ -141,6 +142,7 @@ final class CirculationTest extends KernelTestCase
     {
         $this->copy->setStatus('borrowed');
         $this->copy2->setStatus('borrowed');
+        $this->em->flush();
         $a=$this->reservations->reserve($this->work,$this->other,$this->siteA,new \DateTimeImmutable('2026-12-01 08:00:00'));
         $b=$this->reservations->reserve($this->work,$this->member,$this->siteA,new \DateTimeImmutable('2026-12-01 09:00:00'));
         self::assertSame($a->getId(),$this->reservations->firstWaiting($this->work)?->getId());
