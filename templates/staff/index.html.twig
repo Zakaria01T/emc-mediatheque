@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 {% block title %}Bibliothèque · Opérations{% endblock %}
 {% block body %}
-<div class="heading"><div><p class="eyebrow">Bibliothécaire</p><h1>Gestion des opérations</h1></div><a class="button secondary" href="{{ path('admin') }}">Administration</a></div>
+<div class="heading"><div><p class="eyebrow">Bibliothécaire</p><h1>Gestion des opérations</h1></div><div class="hero-actions"><a class="button secondary" href="{{ path('app_staff_stats') }}">Statistiques</a><a class="button secondary" href="{{ path('app_openlibrary_import') }}">Importer ISBN</a><a class="button secondary" href="{{ path('admin') }}">Administration</a></div></div>
 <div class="metrics"><div><b>{{ stats.works }}</b><span>Œuvres</span></div><div><b>{{ stats.copies }}</b><span>Exemplaires</span></div><div><b>{{ stats.activeLoans }}</b><span>Prêts en cours</span></div><div><b>{{ stats.queuedReservations }}</b><span>Réservations en attente</span></div></div>
 <section class="panel"><h2>Enregistrer un prêt</h2><form class="flex-form" method="post" action="{{ path('app_staff_checkout') }}">
 <label>Exemplaire disponible<select required name="copy_id"><option value="">Choisir...</option>{% for copy in copies %}<option value="{{ copy.id }}">{{ copy.barcode }} · {{ copy.edition.work.title }}</option>{% endfor %}</select></label>

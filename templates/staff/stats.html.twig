@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Statistiques · Médiathèques{% endblock %}
+{% block body %}
+<a class="back" href="{{ path('app_staff') }}">← Opérations</a>
+<div class="heading"><div><p class="eyebrow">Pilotage du réseau</p><h1>Statistiques d'emprunt</h1></div></div>
+<div class="metrics"><div><b>{{ stats.copies }}</b><span>Exemplaires</span></div><div><b>{{ stats.loans30 }}</b><span>Prêts sur 30 jours</span></div><div><b>{{ stats.rotation|number_format(2, ',', ' ') }}</b><span>Prêts / exemplaire (30 jours)</span></div></div>
+<div class="panel"><h2>Œuvres les plus empruntées</h2><table><thead><tr><th>Œuvre</th><th>Prêts depuis l'origine</th></tr></thead><tbody>
+{% for row in stats.popular %}<tr><td>{{ row.title }}</td><td>{{ row.borrow_count }}</td></tr>
+{% else %}<tr><td colspan="2">Aucun historique.</td></tr>{% endfor %}</tbody></table></div>
+<div class="panel"><h2>Œuvres jamais empruntées</h2><ul>{% for row in stats.never %}<li>{{ row.title }}</li>{% else %}<li>Aucune.</li>{% endfor %}</ul>
+<p class="muted">Vingt premières œuvres, triées par titre.</p></div>
+{% endblock %}
