@@ -110,7 +110,9 @@ final class CirculationTest extends KernelTestCase
     {
         $loan=$this->loans->borrow($this->copy->getId(),$this->member);
         $this->copy2->setStatus('borrowed');
+        $this->em->flush();
         $res=$this->reservations->reserve($this->work,$this->other,$this->siteB);
+        self::assertSame('waiting',$res->getStatus());
         $this->loans->giveBack($loan->getId());
         self::assertSame('in_transit',$res->getStatus());
         $transfer=$this->em->getRepository(Transfer::class)->findOneBy(['copy'=>$this->copy]);
