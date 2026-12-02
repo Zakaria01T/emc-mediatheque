@@ -1,14 +1,14 @@
-# Roadmap EMC — livraison avant 22h00 (Maroc), 02/12/2026
+# Roadmap EMC — livraison avant 22h00 Maroc, 02/12/2026
 
-- [x] 00 — Squelette et cadrage (pas encore vérifiés en CI)
-- [x] 01 — Modèle Doctrine, migration et fixtures (exécution à vérifier)
-- [x] 02 — Back-office EasyAdmin (chargement à vérifier)
-- [x] 03 — Services de prêts, réservations, transferts et pénalités (tests à faire)
-- [ ] 04 — Tests automatisés
-- [x] 05 — Authentification et rôles (tests fonctionnels à faire)
-- [x] 06 — Catalogue et interfaces adhérent/bibliothécaire (tests fonctionnels à faire)
-- [ ] 07 — Intégration Open Library
-- [ ] 08 — Docker et CI
-- [ ] 09 — Vérification, note PDF, livraison
+- [x] 00 — Structure et cadrage
+- [x] 01 — Doctrine, migrations et fixtures
+- [x] 02 — CRUD EasyAdmin
+- [x] 03 — Services de circulation
+- [x] 04 — Tests d'intégration écrits
+- [x] 05 — Authentification et rôles
+- [x] 06 — Catalogue, adhérent, bibliothécaire
+- [x] 07 — API Open Library
+- [x] 08 — Docker et CI (exécution à vérifier)
+- [ ] 09 — Audit, corrections CI, note PDF et envoi
 
-Ce document suit la présence du code ; une case cochée ne signifie pas que l'intégration est testée.
+**Important :** les cases suivent l'état du code publié, pas une qualification de tests réussis. Voir GitHub Actions pour les résultats.
