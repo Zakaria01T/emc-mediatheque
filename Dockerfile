@@ -1,6 +1,6 @@
 FROM php:8.3-cli AS deps
-RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev libzip-dev git unzip \
-    && docker-php-ext-install pdo_mysql intl zip \
+RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev libzip-dev libonig-dev git unzip \
+    && docker-php-ext-install pdo_mysql intl mbstring zip \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /app
@@ -9,8 +9,8 @@ RUN composer config platform.php 8.3.0 \
     && composer install --no-interaction --no-progress --prefer-dist --no-scripts
 
 FROM php:8.3-apache
-RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev \
-    && docker-php-ext-install pdo_mysql intl \
+RUN apt-get update && apt-get install -y --no-install-recommends libicu-dev libonig-dev \
+    && docker-php-ext-install pdo_mysql intl mbstring \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
