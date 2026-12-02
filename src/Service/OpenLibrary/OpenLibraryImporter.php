@@ -16,8 +16,8 @@ final class OpenLibraryImporter
     public function importIsbn(string $rawIsbn): array
     {
         $isbn=strtoupper(preg_replace('/[^0-9X]/i','',$rawIsbn) ?? '');
-        if (!preg_match('/^(?:[0-9]{10}|[0-9]{9}X|[0-9]{13})$/',$isbn)) {
-            throw new DomainException('ISBN invalide : 10 ou 13 caractères attendus.');
+        if (!preg_match('/^(?:[0-9]{10}|[0-9]{9}X|[0-9]{13})$/',$isbn) || !self::hasValidChecksum($isbn)) {
+            throw new DomainException('ISBN invalide : format ou clé de contrôle incorrecte.');
         }
         $existing=$this->em->getRepository(Edition::class)->findOneBy(['isbn'=>$isbn]);
         if ($existing) { return ['edition'=>$existing,'created'=>false]; }
@@ -74,6 +74,24 @@ final class OpenLibraryImporter
         }
         $this->em->flush();
         return ['edition'=>$edition,'created'=>true];
+    }
+
+    private static function hasValidChecksum(string $isbn): bool
+    {
+        if (strlen($isbn) === 10) {
+            $sum = 0;
+            for ($i = 0; $i < 10; $i++) {
+                $digit = $isbn[$i] === 'X' ? 10 : (int) $isbn[$i];
+                $sum += (10 - $i) * $digit;
+            }
+            return $sum % 11 === 0;
+        }
+
+        $sum = 0;
+        for ($i = 0; $i < 12; $i++) {
+            $sum += (int) $isbn[$i] * ($i % 2 === 0 ? 1 : 3);
+        }
+        return (10 - ($sum % 10)) % 10 === (int) $isbn[12];
     }
 
     /** @return array{created:int,existing:int,errors:array<string,string>} */
