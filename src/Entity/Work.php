@@ -6,6 +6,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
+#[ORM\Index(name: 'IDX_WORK_TITLE', columns: ['title'])]
 class Work
 {
     #[ORM\Id]
