@@ -55,3 +55,13 @@ jobs:
         run: php bin/console doctrine:schema:validate --skip-sync
       - name: PHPUnit
         run: vendor/bin/phpunit -c phpunit.xml.dist
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Docker Compose configuration
+        run: docker compose config --quiet
+      - name: Build application image
+        run: docker build --progress=plain -t emc-mediatheque:ci .
