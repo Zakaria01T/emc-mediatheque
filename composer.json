@@ -20,6 +20,7 @@
     "symfony/runtime": "7.4.*",
     "symfony/security-bundle": "7.4.*",
     "symfony/twig-bundle": "7.4.*",
+    "symfony/ux-twig-component": "^2",
     "symfony/validator": "7.4.*",
     "symfony/yaml": "7.4.*"
   },
@@ -56,7 +57,10 @@
       "symfony/flex": true,
       "symfony/runtime": true
     },
-    "sort-packages": true
+    "sort-packages": true,
+    "platform": {
+      "php": "8.2.0"
+    }
   },
   "extra": {
     "symfony": {

@@ -20,7 +20,7 @@ Voir **[INSTALL.md](INSTALL.md)** pour les prérequis, comptes de démonstration
 
 ```bash
 docker compose up --build -d
-docker compose exec app php bin/console doctrine:fixtures:load --no-interaction
+docker compose exec -u www-data app php bin/console doctrine:fixtures:load --env=dev --no-interaction
 ```
 
 Ouvrir **http://localhost:8080**. Attention : le chargement des fixtures réinitialise la base, à utiliser sur une installation de démonstration uniquement.
@@ -42,7 +42,7 @@ Ouvrir **http://localhost:8080**. Attention : le chargement des fixtures réinit
 
 La majorité des transitions critiques passent par des services transactionnels ; les emprunts utilisent des verrous pessimistes pour prévenir les double-emprunts et les dépassements de quota. Les montants sont stockés en centimes. Les actions HTTP modifiant les ressources sont protégées par jetons CSRF.
 
-**Tests :** `vendor/bin/phpunit -c phpunit.xml.dist`. La CI contrôle aussi les migrations et l'image Docker. Vérifier la page [Actions](https://github.com/Zakaria01T/emc-mediatheque/actions) pour l'état de la version courante.
+**Tests :** utilisez la base dédiée décrite dans [INSTALL.md](INSTALL.md). La CI contrôle aussi les migrations et l'image Docker. Vérifier la page [Actions](https://github.com/Zakaria01T/emc-mediatheque/actions) pour l'état de la version courante.
 
 ## Documentation du challenge
 
@@ -61,7 +61,7 @@ L'expiration des réservations est disponible sous forme de commande, à planifi
 docker compose exec app php bin/console app:reservations:expire
 ```
 
-Une application de production devrait ajouter des tests de concurrence multiprocessus, une validation ISBN avec checksum, pagination complète, suivi des droits entre sites et une configuration des tarifs sans modifier le code. **Les identifiants de fixtures et de Docker Compose sont pour une démonstration locale, pas la production.**
+Une application de production devrait ajouter des tests de concurrence multiprocessus, une relecture des métadonnées importées, une pagination complète, suivi des droits entre sites et une configuration des tarifs sans modifier le code. **Les identifiants de fixtures et de Docker Compose sont pour une démonstration locale, pas la production.**
 
 ## Sujet et livraison
 

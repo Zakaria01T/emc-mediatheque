@@ -21,4 +21,4 @@ erDiagram
 
 Statuts conventionnels : copy (available, borrowed, reserved, transfer, lost, damaged), loan (active, returned, lost), reservation (waiting, ready, fulfilled, cancelled, expired), transfer (pending, completed), penalty (unpaid, paid, waived).
 
-La migration `Version20261202140000` inclut les clés étrangères et index nécessaires. La validation de son exécution reste à faire sur MySQL 8.
+La migration `Version20261202140000` inclut les clés étrangères et index nécessaires. La migration complémentaire aligne les noms d'index et les types datetime sur les métadonnées Doctrine.

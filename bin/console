@@ -2,6 +2,7 @@
 <?php
 
 use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
 
 if (!is_file(dirname(__DIR__).'/vendor/autoload_runtime.php')) {
     fwrite(STDERR, "Install dependencies with composer install first.\n");
@@ -10,6 +11,6 @@ if (!is_file(dirname(__DIR__).'/vendor/autoload_runtime.php')) {
 
 require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 
-return function (array $context) {
-    return new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
+return static function (array $context): Application {
+    return new Application(new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']));
 };
