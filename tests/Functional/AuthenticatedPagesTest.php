@@ -33,11 +33,6 @@ final class AuthenticatedPagesTest extends WebTestCase
     {
         $client=static::createClient();
         $em=static::getContainer()->get(EntityManagerInterface::class);
-        $meta=$em->getMetadataFactory()->getAllMetadata();
-        $schema=new SchemaTool($em);
-        $schema->dropSchema($meta);
-        $schema->createSchema($meta);
-
         $library=(new Library())->setName('Centre')->setAddress('Rue A')->setCity('Agadir');
         $plan=(new Subscription())->setName('Découverte')->setLoanDays(14)->setMaxLoans(2)->setFinePerDay(100)->setMaxRenewals(1);
         $user=(new User())->setEmail('member@test.local')->setFullName('Adhérent de test')
