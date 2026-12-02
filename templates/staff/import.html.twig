@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block title %}Importer depuis Open Library{% endblock %}
+{% block body %}
+<a class="back" href="{{ path('app_staff') }}">← Opérations</a>
+<div class="panel"><p class="eyebrow">API externe</p><h1>Importer des notices</h1>
+<p>Saisissez un ISBN ou une liste de 50 ISBN maximum, séparés par des espaces, des virgules ou des lignes.</p>
+<form method="post"><label>ISBN à importer<textarea name="isbns" rows="7" placeholder="9782070360024&#10;9782070413119" required></textarea></label>
+<input type="hidden" name="_token" value="{{ csrf_token('import_isbns') }}"><button type="submit">Importer depuis Open Library</button></form></div>
+{% if results %}<section class="panel"><h2>Résultats</h2><p>{{ results.created }} édition(s) créée(s), {{ results.existing }} déjà présente(s).</p>
+{% if results.errors %}<ul>{% for isbn,message in results.errors %}<li>{{ isbn }} : {{ message }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
+{% endblock %}
