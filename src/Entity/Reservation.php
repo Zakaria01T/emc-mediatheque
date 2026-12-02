@@ -6,6 +6,7 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
+#[ORM\Index(name: 'IDX_RESV_WORK_QUEUE', columns: ['work_id', 'status', 'created_at'])]
 class Reservation
 {
     #[ORM\Id]
