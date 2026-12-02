@@ -1,0 +1,57 @@
+name: Symfony CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP checks, MySQL migration and tests
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root-test-only
+          MYSQL_DATABASE: mediatheque_test
+          MYSQL_USER: app
+          MYSQL_PASSWORD: app
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot-test-only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      APP_ENV: test
+      APP_SECRET: test-secret-not-for-production
+      DATABASE_URL: mysql://app:app@127.0.0.1:3306/mediatheque_test?serverVersion=8.0.32&charset=utf8mb4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, intl
+          coverage: none
+          tools: composer:v2
+      - name: Validate Composer
+        run: composer validate --no-check-publish
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: PHP syntax
+        run: find bin config migrations public src tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Symfony container
+        run: php bin/console lint:container
+      - name: MySQL migration
+        run: php bin/console doctrine:migrations:migrate --no-interaction
+      - name: Doctrine mapping
+        run: php bin/console doctrine:schema:validate --skip-sync
+      - name: PHPUnit
+        run: vendor/bin/phpunit -c phpunit.xml.dist
