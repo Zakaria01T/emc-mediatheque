@@ -11,3 +11,7 @@
 /.vscode/
 /node_modules/
 /.DS_Store
+/.env.local.php
+/config/secrets/prod/prod.decrypt.private.php
+
+/config/reference.php
