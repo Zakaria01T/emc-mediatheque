@@ -9,7 +9,11 @@
 <input type="hidden" name="_token" value="{{ csrf_token('staff_checkout') }}"><button type="submit">Prêter</button></form></section>
 <section class="panel"><h2>Prêts actifs</h2><div class="scroll"><table><thead><tr><th>Exemplaire</th><th>Adhérent</th><th>Échéance</th><th>Action</th></tr></thead><tbody>
 {% for loan in loans %}<tr><td>{{ loan.copy.barcode }}</td><td>{{ loan.member.fullName }}</td><td>{{ loan.dueAt|date('d/m/Y') }}</td><td>
-<form method="post" action="{{ path('app_staff_return',{id:loan.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('staff_return_' ~ loan.id) }}"><button class="small-button">Retour</button></form></td></tr>
+<form method="post" action="{{ path('app_staff_return',{id:loan.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('staff_return_' ~ loan.id) }}"><button class="small-button">Retour</button></form>
+<form method="post" action="{{ path('app_staff_loan_incident',{id:loan.id}) }}" class="incident-form">
+<input type="hidden" name="_token" value="{{ csrf_token('staff_incident_' ~ loan.id) }}">
+<label><span class="visually-hidden">Incident</span><select name="reason" required><option value="">Signaler...</option><option value="lost">Perdu</option><option value="damaged">Abîmé</option></select></label>
+<button class="small-button danger" type="submit">Confirmer</button></form></td></tr>
 {% else %}<tr><td colspan="4">Aucun prêt actif.</td></tr>{% endfor %}</tbody></table></div></section>
 <section class="panel"><h2>Transferts en attente</h2><div class="scroll"><table><thead><tr><th>Exemplaire</th><th>Trajet</th><th>Action</th></tr></thead><tbody>
 {% for transfer in transfers %}<tr><td>{{ transfer.copy.barcode }}</td><td>{{ transfer.origin.name }} → {{ transfer.destination.name }}</td>

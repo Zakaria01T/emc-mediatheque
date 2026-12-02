@@ -36,6 +36,7 @@ final class UserCrudController extends AbstractCrudController
             'Adhérent'=>'ROLE_MEMBER',
             'Bibliothécaire'=>'ROLE_LIBRARIAN',
             'Administrateur'=>'ROLE_ADMIN',
+            'Utilisateur générique'=>'ROLE_USER',
         ])->allowMultipleChoices();
         yield AssociationField::new('subscription','Formule');
         yield AssociationField::new('homeLibrary','Médiathèque');

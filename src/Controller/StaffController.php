@@ -68,6 +68,26 @@ final class StaffController extends AbstractController
         return $this->redirectToRoute('app_staff');
     }
 
+    #[Route('/staff/loans/{id}/incident',name:'app_staff_loan_incident',requirements:['id'=>'\\d+'],methods:['POST'])]
+    public function incident(int $id,Request $request,LoanService $service): Response
+    {
+        $this->verifyToken($request,'staff_incident_'.$id);
+        $reason=(string)$request->request->get('reason','');
+        try {
+            if ($reason==='lost') {
+                $service->reportLost($id);
+            } elseif ($reason==='damaged') {
+                $service->reportDamaged($id);
+            } else {
+                throw new DomainException('Type d’incident invalide.');
+            }
+            $this->addFlash('success','Incident enregistré avec pénalité.');
+        } catch (DomainException $e) {
+            $this->addFlash('error',$e->getMessage());
+        }
+        return $this->redirectToRoute('app_staff');
+    }
+
     private function verifyToken(Request $request,string $id): void
     {
         if (!$this->isCsrfTokenValid($id,(string)$request->request->get('_token'))) {
