@@ -14,11 +14,11 @@ class Contribution
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Work::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Work $work = null;
 
     #[ORM\ManyToOne(targetEntity: Contributor::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Contributor $contributor = null;
 
     #[ORM\Column(type: 'string', length: 50)]
@@ -35,4 +35,5 @@ class Contribution
     public function getRole(): ?string { return $this->role; }
     public function setRole(string $value): static { $this->role = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->role ?? 'Contribution'); }
 }

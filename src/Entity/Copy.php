@@ -14,11 +14,11 @@ class Copy
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Edition::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Edition $edition = null;
 
     #[ORM\ManyToOne(targetEntity: Library::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Library $library = null;
 
     #[ORM\Column(type: 'string', length: 70, unique: true)]
@@ -47,4 +47,5 @@ class Copy
     public function getCondition(): ?string { return $this->condition; }
     public function setCondition(string $value): static { $this->condition = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->barcode ?? 'Copy'); }
 }

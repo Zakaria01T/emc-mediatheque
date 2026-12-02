@@ -14,7 +14,7 @@ class Edition
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Work::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Work $work = null;
 
     #[ORM\Column(type: 'string')]
@@ -46,4 +46,5 @@ class Edition
     public function getCoverUrl(): ?string { return $this->coverUrl; }
     public function setCoverUrl(string $value): static { $this->coverUrl = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->isbn ?? 'Edition'); }
 }

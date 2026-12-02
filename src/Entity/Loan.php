@@ -14,11 +14,11 @@ class Loan
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Copy::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Copy $copy = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?User $member = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
@@ -59,4 +59,5 @@ class Loan
     public function getStatus(): ?string { return $this->status; }
     public function setStatus(string $value): static { $this->status = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->status ?? 'Loan'); }
 }

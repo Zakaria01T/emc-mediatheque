@@ -14,11 +14,11 @@ class Penalty
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Loan::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Loan $loan = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?User $member = null;
 
     #[ORM\Column(type: 'integer')]
@@ -53,4 +53,5 @@ class Penalty
     public function getCreatedAt(): ?\DateTimeImmutable { return $this->createdAt; }
     public function setCreatedAt(\DateTimeImmutable $value): static { $this->createdAt = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->reason ?? 'Penalty'); }
 }

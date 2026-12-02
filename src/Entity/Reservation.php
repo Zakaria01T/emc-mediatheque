@@ -14,15 +14,15 @@ class Reservation
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Work::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Work $work = null;
 
     #[ORM\ManyToOne(targetEntity: User::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?User $member = null;
 
     #[ORM\ManyToOne(targetEntity: Library::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Library $pickupLibrary = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
@@ -35,7 +35,7 @@ class Reservation
     private ?\DateTimeImmutable $readyUntil = null;
 
     #[ORM\ManyToOne(targetEntity: Copy::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: SET NULL)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Copy $copy = null;
 
     public function getId(): ?int { return $this->id; }
@@ -61,4 +61,5 @@ class Reservation
     public function getCopy(): ?Copy { return $this->copy; }
     public function setCopy(?Copy $value): static { $this->copy = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->status ?? 'Reservation'); }
 }

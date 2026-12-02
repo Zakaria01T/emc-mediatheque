@@ -14,15 +14,15 @@ class Transfer
     private ?int $id = null;
 
     #[ORM\ManyToOne(targetEntity: Copy::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Copy $copy = null;
 
     #[ORM\ManyToOne(targetEntity: Library::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Library $origin = null;
 
     #[ORM\ManyToOne(targetEntity: Library::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: RESTRICT)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'RESTRICT')]
     private ?Library $destination = null;
 
     #[ORM\Column(type: 'datetime_immutable')]
@@ -54,4 +54,5 @@ class Transfer
     public function getStatus(): ?string { return $this->status; }
     public function setStatus(string $value): static { $this->status = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->status ?? 'Transfer'); }
 }

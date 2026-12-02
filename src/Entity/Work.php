@@ -39,4 +39,5 @@ class Work
     public function getLanguage(): ?string { return $this->language; }
     public function setLanguage(string $value): static { $this->language = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->title ?? 'Work'); }
 }

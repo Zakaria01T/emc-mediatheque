@@ -33,4 +33,5 @@ class Library
     public function getCity(): ?string { return $this->city; }
     public function setCity(string $value): static { $this->city = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->name ?? 'Library'); }
 }

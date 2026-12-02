@@ -21,4 +21,5 @@ class Contributor
     public function getName(): ?string { return $this->name; }
     public function setName(string $value): static { $this->name = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->name ?? 'Contributor'); }
 }

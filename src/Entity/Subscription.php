@@ -45,4 +45,5 @@ class Subscription
     public function getMaxRenewals(): ?int { return $this->maxRenewals; }
     public function setMaxRenewals(int $value): static { $this->maxRenewals = $value; return $this; }
 
+    public function __toString(): string { return (string) ($this->name ?? 'Subscription'); }
 }

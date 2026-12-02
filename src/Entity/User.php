@@ -26,11 +26,11 @@ class User implements \Symfony\Component\Security\Core\User\UserInterface, \Symf
     private array $roles = [];
 
     #[ORM\ManyToOne(targetEntity: Subscription::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: SET NULL)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Subscription $subscription = null;
 
     #[ORM\ManyToOne(targetEntity: Library::class)]
-    #[ORM\JoinColumn(nullable: true, onDelete: SET NULL)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Library $homeLibrary = null;
 
     #[ORM\Column(type: 'boolean')]
@@ -61,4 +61,5 @@ class User implements \Symfony\Component\Security\Core\User\UserInterface, \Symf
     public function eraseCredentials(): void {}
     public function getRoles(): array { return array_values(array_unique(array_merge($this->roles, ['ROLE_USER']))); }
     public function setRoles(array $roles): static { $this->roles = $roles; return $this; }
+    public function __toString(): string { return (string) ($this->email ?? 'User'); }
 }
