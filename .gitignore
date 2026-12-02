@@ -1,0 +1,13 @@
+/.env
+/.env.local
+/.env.*.local
+/vendor/
+/var/
+/.phpunit.cache/
+/.phpunit.result.cache
+/public/bundles/
+/public/build/
+/.idea/
+/.vscode/
+/node_modules/
+/.DS_Store
