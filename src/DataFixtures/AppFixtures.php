@@ -48,7 +48,7 @@ final class AppFixtures extends Fixture
                 $manager->persist($copy);
                 if($i<=25 && $j===1){
                     $borrowed=new \DateTimeImmutable('-'.(10+$i%25).' days');
-                    $loan=(new Loan())->setCopy($copy)->setMember($users[2+$i%36])->setBorrowedAt($borrowed)->setDueAt($borrowed->modify('+21 days'))->setRenewalCount(0)->setStatus('active');
+                    $loan=(new Loan())->setCopy($copy)->setMember($users[2+($i-1)%36])->setBorrowedAt($borrowed)->setDueAt($borrowed->modify('+21 days'))->setRenewalCount(0)->setStatus('active');
                     $copy->setStatus('borrowed');$manager->persist($loan);
                 }
             }
@@ -57,10 +57,10 @@ final class AppFixtures extends Fixture
 
         // A small returned-loan history complements the currently active demo loans.
         $availableCopies=$manager->getRepository(Copy::class)->findBy(['status'=>'available'],['id'=>'ASC'],15);
-        $members=$manager->getRepository(User::class)->findBy([],['id'=>'ASC']);
+        $members=
         foreach($availableCopies as $index=>$copy) {
             $borrowed=new \DateTimeImmutable('-'.(100+$index).' days');
-            $past=(new Loan())->setCopy($copy)->setMember($members[3+($index%max(1,count($members)-3))])
+            $past=(new Loan())->setCopy($copy)->setMember($users[2+$index])
                 ->setBorrowedAt($borrowed)->setDueAt($borrowed->modify('+21 days'))
                 ->setReturnedAt($borrowed->modify('+24 days'))->setRenewalCount(0)->setStatus('returned');
             $manager->persist($past);
