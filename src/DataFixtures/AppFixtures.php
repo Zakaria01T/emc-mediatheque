@@ -57,7 +57,6 @@ final class AppFixtures extends Fixture
 
         // A small returned-loan history complements the currently active demo loans.
         $availableCopies=$manager->getRepository(Copy::class)->findBy(['status'=>'available'],['id'=>'ASC'],15);
-        $members=
         foreach($availableCopies as $index=>$copy) {
             $borrowed=new \DateTimeImmutable('-'.(100+$index).' days');
             $past=(new Loan())->setCopy($copy)->setMember($users[2+$index])
