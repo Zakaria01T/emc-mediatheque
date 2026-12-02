@@ -5,6 +5,7 @@
          colors="true"
          failOnWarning="true">
     <php>
+        <env name="KERNEL_CLASS" value="App\Kernel" force="true"/>
         <env name="APP_ENV" value="test" force="true"/>
         <env name="APP_DEBUG" value="1" force="true"/>
         <env name="APP_SECRET" value="test-secret-not-for-production" force="true"/>
