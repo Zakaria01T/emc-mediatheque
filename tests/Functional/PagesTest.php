@@ -5,7 +5,6 @@ namespace App\Tests\Functional;
 
 use App\Entity\Work;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class PagesTest extends WebTestCase
