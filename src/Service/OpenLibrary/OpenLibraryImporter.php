@@ -46,7 +46,7 @@ final class OpenLibraryImporter
             ? 'https://covers.openlibrary.org/b/id/'.(int)$coverId.'-M.jpg' : null;
         $work=$this->em->getRepository(Work::class)->findOneBy(['title'=>$title]);
         if (!$work) {
-            $work=(new Work())->setTitle($title)->setCategory('book')->setLanguage('fr');
+            $work=(new Work())->setTitle(mb_substr($title,0,255))->setCategory('book')->setLanguage(null);
             $this->em->persist($work);
         }
         $edition=(new Edition())->setWork($work)->setIsbn($isbn)

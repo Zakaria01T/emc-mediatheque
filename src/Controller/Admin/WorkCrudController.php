@@ -5,19 +5,19 @@ namespace App\Controller\Admin;
 
 use App\Entity\Work;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\{IdField,TextField,TextareaField,ChoiceField};
 
 final class WorkCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string { return Work::class; }
     public function configureFields(string $pageName): iterable
     {
-        yield \EasyCorp\Bundle\EasyAdminBundle\Field\IdField::new('id')->onlyOnIndex();
+        yield IdField::new('id')->onlyOnIndex();
         yield TextField::new('title');
         yield TextareaField::new('description');
-        yield TextField::new('category');
+        yield ChoiceField::new('category')->setChoices([
+            'Livre'=>'book','Bande dessinée'=>'comic','DVD'=>'dvd',
+        ]);
         yield TextField::new('language');
     }
-
 }

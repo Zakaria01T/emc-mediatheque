@@ -27,7 +27,7 @@ class Copy
     #[ORM\Column(type: 'string', length: 30)]
     private ?string $status = null;
 
-    #[ORM\Column(type: 'string', length: 30)]
+    #[ORM\Column(name: 'condition_state', type: 'string', length: 30)]
     private ?string $condition = null;
 
     public function getId(): ?int { return $this->id; }

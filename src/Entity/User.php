@@ -57,6 +57,11 @@ class User implements \Symfony\Component\Security\Core\User\UserInterface, \Symf
     public function getActive(): ?bool { return $this->active; }
     public function setActive(bool $value): static { $this->active = $value; return $this; }
 
+    private ?string $plainPassword = null;
+
+    public function getPlainPassword(): ?string { return $this->plainPassword; }
+    public function setPlainPassword(?string $password): static { $this->plainPassword = $password; return $this; }
+
     public function getUserIdentifier(): string { return (string) $this->email; }
     public function eraseCredentials(): void {}
     public function getRoles(): array { return array_values(array_unique(array_merge($this->roles, ['ROLE_USER']))); }

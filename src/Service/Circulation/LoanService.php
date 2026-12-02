@@ -22,7 +22,8 @@ final class LoanService
         return $this->em->wrapInTransaction(function () use ($copyId, $member, $now): Loan {
             $copy = $this->em->find(Copy::class, $copyId, LockMode::PESSIMISTIC_WRITE);
             if (!$copy) { throw new DomainException('Exemplaire introuvable.'); }
-            if (!$member->getActive() || !$member->getSubscription()) { throw new DomainException('Abonnement inactif ou manquant.'); }
+            $member = $this->em->find(User::class, $member->getId(), LockMode::PESSIMISTIC_WRITE);
+            if (!$member || !$member->getActive() || !$member->getSubscription()) { throw new DomainException('Abonnement inactif ou manquant.'); }
             $plan=$member->getSubscription();
             $count=$this->em->getRepository(Loan::class)->count(['member'=>$member,'status'=>'active']);
             if ($count >= $plan->getMaxLoans()) { throw new DomainException('Quota de prêts atteint.'); }
@@ -85,7 +86,11 @@ final class LoanService
             if (!$plan || $loan->getRenewalCount()>=$plan->getMaxRenewals()) {
                 throw new DomainException('Nombre maximal de prolongations atteint.');
             }
-            if ($this->reservations->firstWaiting($loan->getCopy()->getEdition()->getWork())) {
+            $activeReservations=$this->em->getRepository(Reservation::class)->createQueryBuilder('r')
+                ->select('COUNT(r.id)')->where('r.work = :work')->andWhere('r.status IN (:statuses)')
+                ->setParameter('work',$loan->getCopy()->getEdition()->getWork())
+                ->setParameter('statuses',['waiting','ready','in_transit'])->getQuery()->getSingleScalarResult();
+            if ((int)$activeReservations > 0) {
                 throw new DomainException('Prolongation refusée : un adhérent attend cette œuvre.');
             }
             $loan->setRenewalCount($loan->getRenewalCount()+1)
