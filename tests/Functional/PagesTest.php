@@ -13,9 +13,6 @@ final class PagesTest extends WebTestCase
     {
         $client=static::createClient();
         $em=static::getContainer()->get(EntityManagerInterface::class);
-        $meta=$em->getMetadataFactory()->getAllMetadata();
-        $schema=new SchemaTool($em);
-        $schema->dropSchema($meta);$schema->createSchema($meta);
         $em->persist((new Work())->setTitle('Livre public')->setCategory('book'));
         $em->flush();
         $client->request('GET','/');
