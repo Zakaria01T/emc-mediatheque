@@ -97,6 +97,7 @@ final class CirculationTest extends KernelTestCase
     public function testFirstReservationGetsCopyOnReturn(): void
     {
         $loan=$this->loans->borrow($this->copy->getId(),$this->member);
+        $this->copy2->setStatus('borrowed');
         $res=$this->reservations->reserve($this->work,$this->other,$this->siteA,new \DateTimeImmutable('2026-11-25 09:00:00'));
         $this->loans->giveBack($loan->getId(),new \DateTimeImmutable('2026-12-01 09:00:00'));
         self::assertSame('ready',$res->getStatus());
@@ -135,6 +136,8 @@ final class CirculationTest extends KernelTestCase
 
     public function testQueueIsFirstInFirstOut(): void
     {
+        $this->copy->setStatus('borrowed');
+        $this->copy2->setStatus('borrowed');
         $a=$this->reservations->reserve($this->work,$this->other,$this->siteA,new \DateTimeImmutable('2026-12-01 08:00:00'));
         $b=$this->reservations->reserve($this->work,$this->member,$this->siteA,new \DateTimeImmutable('2026-12-01 09:00:00'));
         self::assertSame($a->getId(),$this->reservations->firstWaiting($this->work)?->getId());
@@ -142,4 +145,52 @@ final class CirculationTest extends KernelTestCase
         self::assertSame('ready',$a->getStatus());
         self::assertSame('waiting',$b->getStatus());
     }
+
+    public function testAvailableCopyAtOtherSiteStartsTransferImmediately(): void
+    {
+        $this->copy->setStatus('borrowed');
+        $this->copy2->setStatus('borrowed');
+        $remote=(new Copy())->setBarcode('COPY-REMOTE')->setEdition($this->copy->getEdition())
+            ->setLibrary($this->siteB)->setStatus('available')->setCondition('good');
+        $this->em->persist($remote);
+        $this->em->flush();
+
+        $reservation=$this->reservations->reserve($this->work,$this->member,$this->siteA);
+        self::assertSame('in_transit',$reservation->getStatus());
+        self::assertSame('transfer',$remote->getStatus());
+        $transfer=$this->em->getRepository(Transfer::class)->findOneBy(['copy'=>$remote]);
+        self::assertNotNull($transfer);
+        $this->transfers->complete($transfer->getId(),new \\DateTimeImmutable('2026-12-02 12:00:00'));
+        self::assertSame('ready',$reservation->getStatus());
+        self::assertSame('reserved',$remote->getStatus());
+        self::assertSame($this->siteA->getId(),$remote->getLibrary()?->getId());
+    }
+
+    public function testCancellingReadyReservationReleasesCopy(): void
+    {
+        $reservation=$this->reservations->reserve($this->work,$this->member,$this->siteA);
+        self::assertSame('ready',$reservation->getStatus());
+        $this->reservations->cancel($reservation->getId(),$this->member);
+        self::assertSame('cancelled',$reservation->getStatus());
+        self::assertSame('available',$this->copy->getStatus());
+    }
+
+    public function testReadyReservationExpiresAfter72Hours(): void
+    {
+        $now=new \\DateTimeImmutable('2026-12-01 10:00:00');
+        $reservation=$this->reservations->reserve($this->work,$this->member,$this->siteA,$now);
+        self::assertSame('ready',$reservation->getStatus());
+        self::assertSame(1,$this->reservations->expireReady($now->modify('+73 hours')));
+        self::assertSame('expired',$reservation->getStatus());
+        self::assertSame('available',$this->copy->getStatus());
+    }
+
+    public function testDamagedCopyGeneratesPenalty(): void
+    {
+        $loan=$this->loans->borrow($this->copy->getId(),$this->member);
+        $fine=$this->loans->reportDamaged($loan->getId(),900);
+        self::assertSame(900,$fine->getAmountCents());
+        self::assertSame('damaged',$this->copy->getStatus());
+    }
+
 }
