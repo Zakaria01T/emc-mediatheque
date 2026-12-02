@@ -8,7 +8,6 @@ use App\Service\Circulation\LoanService;
 use App\Service\Reservation\ReservationService;
 use App\Service\Transfer\TransferService;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
 use DomainException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -31,10 +30,12 @@ final class CirculationTest extends KernelTestCase
         self::bootKernel();
         $container=static::getContainer();
         $this->em=$container->get(EntityManagerInterface::class);
-        $meta=$this->em->getMetadataFactory()->getAllMetadata();
-        $tool=new SchemaTool($this->em);
-        $tool->dropSchema($meta);
-        $tool->createSchema($meta);
+        $connection=$this->em->getConnection();
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
+        foreach($this->em->getMetadataFactory()->getAllMetadata() as $metadata) {
+            $connection->executeStatement('TRUNCATE TABLE '.$connection->quoteIdentifier($metadata->getTableName()));
+        }
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
         $this->loans=$container->get(LoanService::class);
         $this->reservations=$container->get(ReservationService::class);
         $this->transfers=$container->get(TransferService::class);
