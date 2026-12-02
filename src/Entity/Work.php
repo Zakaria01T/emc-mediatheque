@@ -22,7 +22,7 @@ class Work
     #[ORM\Column(type: 'string', length: 30)]
     private ?string $category = null;
 
-    #[ORM\Column(type: 'string')]
+    #[ORM\Column(type: 'string', length: 10, nullable: true)]
     private ?string $language = null;
 
     public function getId(): ?int { return $this->id; }
@@ -37,7 +37,7 @@ class Work
     public function setCategory(string $value): static { $this->category = $value; return $this; }
 
     public function getLanguage(): ?string { return $this->language; }
-    public function setLanguage(string $value): static { $this->language = $value; return $this; }
+    public function setLanguage(?string $value): static { $this->language = $value; return $this; }
 
     public function __toString(): string { return (string) ($this->title ?? 'Work'); }
 }
