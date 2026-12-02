@@ -56,6 +56,20 @@ final class OpenLibraryImporterTest extends KernelTestCase
         $importer->importIsbn('test-invalid');
     }
 
+    public function testInvalidIsbnChecksumRejectedWithoutNetwork(): void
+    {
+        $importer=new OpenLibraryImporter(new MockHttpClient([]),$this->em);
+        $this->expectException(DomainException::class);
+        $importer->importIsbn('9782070360025');
+    }
+
+    public function testValidIsbn10IsAccepted(): void
+    {
+        $response=new MockResponse('{"title":"ISBN 10 test","authors":[]}', ['http_code'=>200]);
+        $importer=new OpenLibraryImporter(new MockHttpClient($response),$this->em);
+        self::assertTrue($importer->importIsbn('0306406152')['created']);
+    }
+
     public function testMissingTitleRejected(): void
     {
         $importer=new OpenLibraryImporter(new MockHttpClient(new MockResponse('{}', ['http_code'=>200])),$this->em);
