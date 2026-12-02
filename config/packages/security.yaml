@@ -1,6 +1,9 @@
 security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_LIBRARIAN, ROLE_MEMBER]
+        ROLE_LIBRARIAN: ROLE_MEMBER
     providers:
         app_user_provider:
             entity:
@@ -8,7 +11,7 @@ security:
                 property: email
     firewalls:
         dev:
-            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            pattern: ^/(_(profiler|wdt)|css|images|js|styles)/
             security: false
         main:
             lazy: true
@@ -22,4 +25,5 @@ security:
                 target: app_home
     access_control:
         - { path: ^/admin, roles: ROLE_LIBRARIAN }
+        - { path: ^/staff, roles: ROLE_LIBRARIAN }
         - { path: ^/account, roles: ROLE_MEMBER }

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Bibliothèque · Opérations{% endblock %}
+{% block body %}
+<div class="heading"><div><p class="eyebrow">Bibliothécaire</p><h1>Gestion des opérations</h1></div><a class="button secondary" href="{{ path('admin') }}">Administration</a></div>
+<div class="metrics"><div><b>{{ stats.works }}</b><span>Œuvres</span></div><div><b>{{ stats.copies }}</b><span>Exemplaires</span></div><div><b>{{ stats.activeLoans }}</b><span>Prêts en cours</span></div><div><b>{{ stats.queuedReservations }}</b><span>Réservations en attente</span></div></div>
+<section class="panel"><h2>Enregistrer un prêt</h2><form class="flex-form" method="post" action="{{ path('app_staff_checkout') }}">
+<label>Exemplaire disponible<select required name="copy_id"><option value="">Choisir...</option>{% for copy in copies %}<option value="{{ copy.id }}">{{ copy.barcode }} · {{ copy.edition.work.title }}</option>{% endfor %}</select></label>
+<label>Adhérent<select required name="member_id"><option value="">Choisir...</option>{% for member in members %}{% if 'ROLE_MEMBER' in member.roles %}<option value="{{ member.id }}">{{ member.fullName }} · {{ member.email }}</option>{% endif %}{% endfor %}</select></label>
+<input type="hidden" name="_token" value="{{ csrf_token('staff_checkout') }}"><button type="submit">Prêter</button></form></section>
+<section class="panel"><h2>Prêts actifs</h2><div class="scroll"><table><thead><tr><th>Exemplaire</th><th>Adhérent</th><th>Échéance</th><th>Action</th></tr></thead><tbody>
+{% for loan in loans %}<tr><td>{{ loan.copy.barcode }}</td><td>{{ loan.member.fullName }}</td><td>{{ loan.dueAt|date('d/m/Y') }}</td><td>
+<form method="post" action="{{ path('app_staff_return',{id:loan.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('staff_return_' ~ loan.id) }}"><button class="small-button">Retour</button></form></td></tr>
+{% else %}<tr><td colspan="4">Aucun prêt actif.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Transferts en attente</h2><div class="scroll"><table><thead><tr><th>Exemplaire</th><th>Trajet</th><th>Action</th></tr></thead><tbody>
+{% for transfer in transfers %}<tr><td>{{ transfer.copy.barcode }}</td><td>{{ transfer.origin.name }} → {{ transfer.destination.name }}</td>
+<td><form method="post" action="{{ path('app_staff_transfer_complete',{id:transfer.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('staff_transfer_' ~ transfer.id) }}"><button class="small-button">Confirmer arrivée</button></form></td></tr>
+{% else %}<tr><td colspan="3">Aucun transfert.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

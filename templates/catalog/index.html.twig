@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Catalogue · Médiathèques{% endblock %}
+{% block body %}
+<div class="heading"><div><p class="eyebrow">Découvrir</p><h1>Notre catalogue</h1></div><p>Livres, bandes dessinées et DVD des deux médiathèques.</p></div>
+<form class="search-panel" method="get" action="{{ path('app_catalog') }}">
+<input type="search" name="q" placeholder="Rechercher une œuvre..." value="{{ q }}" aria-label="Recherche">
+<select name="category"><option value="">Tous les supports</option>
+<option value="book" {{ category == 'book' ? 'selected' : '' }}>Livres</option><option value="comic" {{ category == 'comic' ? 'selected' : '' }}>Bandes dessinées</option><option value="dvd" {{ category == 'dvd' ? 'selected' : '' }}>DVD</option></select>
+<button type="submit">Rechercher</button></form>
+<div class="grid">{% for work in works %}
+<a class="catalog-card" href="{{ path('app_work_show', {id: work.id}) }}">
+<span class="book-symbol">{{ work.category == 'book' ? '📚' : (work.category == 'comic' ? '🎨' : '🎬') }}</span>
+<span class="chip">{{ work.category == 'book' ? 'Livre' : (work.category == 'comic' ? 'BD' : 'DVD') }}</span>
+<strong>{{ work.title }}</strong><span class="muted">Voir les éditions et exemplaires →</span></a>
+{% else %}<p>Aucune œuvre trouvée.</p>{% endfor %}</div>
+{% if works|length >= 100 %}<p class="muted">Les 100 premiers résultats sont affichés. Affinez votre recherche.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon espace · Médiathèques{% endblock %}
+{% block body %}
+<div class="heading"><div><p class="eyebrow">Espace adhérent</p><h1>Bonjour {{ app.user.fullName }}</h1></div><a class="button secondary" href="{{ path('app_catalog') }}">Parcourir le catalogue</a></div>
+<div class="panel"><h2>Mes prêts</h2><div class="scroll"><table><thead><tr><th>Œuvre</th><th>Date de retour</th><th>État</th><th>Action</th></tr></thead><tbody>
+{% for loan in loans %}<tr><td>{{ loan.copy.edition.work.title }}</td><td>{{ loan.dueAt|date('d/m/Y') }}</td><td><span class="chip">{{ loan.status }}</span></td>
+<td>{% if loan.status == 'active' %}<form method="post" action="{{ path('app_loan_renew',{id:loan.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('renew_' ~ loan.id) }}"><button type="submit" class="small-button">Prolonger</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">Aucun prêt enregistré.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="panel"><h2>Mes réservations</h2><div class="scroll"><table><thead><tr><th>Œuvre</th><th>Statut</th><th>Retrait</th><th>Action</th></tr></thead><tbody>
+{% for reservation in reservations %}<tr><td>{{ reservation.work.title }}</td><td><span class="chip">{{ reservation.status }}</span></td>
+<td>{{ reservation.pickupLibrary.name }}{% if reservation.readyUntil %} · avant le {{ reservation.readyUntil|date('d/m/Y H:i') }}{% endif %}</td>
+<td>{% if reservation.status in ['waiting','ready'] %}<form method="post" action="{{ path('app_reservation_cancel',{id:reservation.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('cancel_' ~ reservation.id) }}"><button type="submit" class="small-button danger">Annuler</button></form>{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="4">Aucune réservation.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

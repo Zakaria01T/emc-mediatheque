@@ -1,2 +1,6 @@
 {% extends 'base.html.twig' %}
-{% block body %}<h1>Bienvenue dans le réseau de médiathèques</h1><p>Catalogue et services de prêt des deux médiathèques de quartier.</p>{% endblock %}
+{% block title %}Bienvenue · Réseau de médiathèques{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">Deux médiathèques · Un catalogue commun</p><h1>La culture, à portée de main.</h1><p>Explorez les livres, bandes dessinées et DVD de notre réseau. Réservez vos prochaines découvertes et suivez vos emprunts.</p><div class="hero-actions"><a class="button" href="{{ path('app_catalog') }}">Explorer le catalogue</a>{% if not app.user %}<a class="button secondary" href="{{ path('app_login') }}">Mon compte</a>{% endif %}</div></div><div class="hero-art" aria-hidden="true">📚<span>Lire · Découvrir · Partager</span></div></section>
+<div class="features"><div><h2>📖 Collection variée</h2><p>Livres, BD et DVD pour tous les âges.</p></div><div><h2>📍 Deux médiathèques</h2><p>Réservation et retrait dans votre site.</p></div><div><h2>♻️ Emprunts faciles</h2><p>Consultez et prolongez vos prêts.</p></div></div>
+{% endblock %}

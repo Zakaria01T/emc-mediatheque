@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion · Médiathèques{% endblock %}
+{% block body %}
+<section class="panel narrow"><h1>Connexion</h1>
+{% if error %}<div class="flash error">Identifiants incorrects.</div>{% endif %}
+<form method="post" action="{{ path('app_login') }}">
+<label>Adresse e-mail<input type="email" name="_username" value="{{ last_username }}" required autocomplete="username" autofocus></label>
+<label>Mot de passe<input type="password" name="_password" required autocomplete="current-password"></label>
+<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+<button type="submit">Se connecter</button>
+</form>
+</section>
+{% endblock %}

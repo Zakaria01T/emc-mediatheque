@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ work.title }} · Médiathèques{% endblock %}
+{% block body %}
+<a class="back" href="{{ path('app_catalog') }}">← Retour au catalogue</a>
+<section class="panel"><span class="chip">{{ work.category }}</span><h1>{{ work.title }}</h1><p>{{ work.description ?: 'Aucune description disponible.' }}</p>
+<p><strong>Langue :</strong> {{ work.language ?: 'Non précisée' }}</p>
+{% if is_granted('ROLE_MEMBER') %}
+<form method="post" action="{{ path('app_reserve',{id: work.id}) }}">
+<input type="hidden" name="_token" value="{{ csrf_token('reserve_' ~ work.id) }}">
+<button type="submit">Réserver cette œuvre</button></form>
+{% else %}<p><a href="{{ path('app_login') }}">Connectez-vous pour réserver</a>.</p>{% endif %}
+</section>
+<h2>Éditions et disponibilité</h2>
+<div class="grid">{% for edition in editions %}<div class="panel"><h3>{{ edition.publisher ?: 'Édition inconnue' }}</h3>
+<p>ISBN : {{ edition.isbn ?: 'Non renseigné' }}</p><p>Année : {{ edition.publicationYear ?: '—' }}</p>
+{% for copy in copies %}{% if copy.edition.id == edition.id %}
+<p class="small"><strong>{{ copy.library.name }}</strong> · <span class="{{ copy.status == 'available' ? 'available' : 'unavailable' }}">{{ copy.status }}</span> · {{ copy.barcode }}</p>
+{% endif %}{% endfor %}</div>{% else %}<p>Aucune édition enregistrée.</p>{% endfor %}</div>
+{% endblock %}
