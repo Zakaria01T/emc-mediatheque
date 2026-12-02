@@ -107,6 +107,7 @@ final class CirculationTest extends KernelTestCase
     public function testTransferNeededForOtherSite(): void
     {
         $loan=$this->loans->borrow($this->copy->getId(),$this->member);
+        $this->copy2->setStatus('borrowed');
         $res=$this->reservations->reserve($this->work,$this->other,$this->siteB);
         $this->loans->giveBack($loan->getId());
         self::assertSame('in_transit',$res->getStatus());
